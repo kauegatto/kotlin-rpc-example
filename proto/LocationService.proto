@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+service LocationService {
+  rpc GetLocation (GetLocationRequest) returns (stream Location) {}
+}
+
+message GetLocationRequest{
+  string userID = 1;
+}
+
+message Location {
+  string lat = 1;
+  string long = 2;
+}
