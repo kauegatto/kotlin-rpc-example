@@ -7,12 +7,16 @@ import com.kotlin.grpc.Domain.getLocationForUser
 import LocationServiceOuterClass.Location as RpcLocation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import java.lang.Thread.sleep
 
- class LocationGrpcService : LocationServiceCoroutineImplBase( ) {
+class LocationGrpcService : LocationServiceCoroutineImplBase( ) {
     override fun getLocation(request: LocationServiceOuterClass.GetLocationRequest): Flow<RpcLocation> {
-        var locationRequest = LocationRequest(request.userID)
+        val locationRequest = LocationRequest(request.userID)
         return flow {
-            emit(getLocationForUser(locationRequest).toRPCLocation())
+            while(true){
+                emit(getLocationForUser(locationRequest).toRPCLocation())
+                sleep(500)
+            }
         }
     }
 }

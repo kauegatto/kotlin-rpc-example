@@ -11,14 +11,14 @@ repositories {
 }
 
 dependencies {
-    api(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.core)
 
-    api(libs.grpc.stub)
-    api(libs.grpc.protobuf)
-    api(libs.protobuf.java.util)
-    api(libs.protobuf.kotlin)
-    api(libs.grpc.kotlin.stub)
-    api(libs.grpc.netty)
+    implementation(libs.grpc.stub)
+    implementation(libs.grpc.kotlin.stub)
+    implementation(libs.grpc.protobuf)
+    implementation(libs.grpc.netty)
+
+    implementation(libs.protobuf.kotlin)
 }
 
 
