@@ -7,11 +7,6 @@ data class Location(
     val long: String
 )
 
-typealias IP = String
-typealias ownerId = UUID
+data class LocationRequest(val ownerId: ownerId)
 
-data class Device(
-    val deviceName: String,
-    val ip: IP,
-    val ownerId: ownerId
-)
+typealias ownerId = String

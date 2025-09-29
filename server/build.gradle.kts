@@ -11,15 +11,14 @@ repositories {
 }
 
 dependencies {
-    protobuf(project(":protos"))
-
     api(libs.kotlinx.coroutines.core)
 
     api(libs.grpc.stub)
     api(libs.grpc.protobuf)
-    api(libs.protobuf.java. util)
+    api(libs.protobuf.java.util)
     api(libs.protobuf.kotlin)
     api(libs.grpc.kotlin.stub)
+    api(libs.grpc.netty)
 }
 
 
@@ -31,6 +30,13 @@ kotlin {
     jvmToolchain(24)
 }
 
+sourceSets {
+    main {
+        proto {
+            srcDir("../proto")
+        }
+    }
+}
 
 protobuf {
     protoc { artifact = libs.protoc.asProvider().get().toString() }
